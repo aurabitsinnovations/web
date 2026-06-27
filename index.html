@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AuraBits Innovations</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#0a0a0a;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      width:100%;
+      padding:18px 8%;
+      position:fixed;
+      top:0;
+      z-index:1000;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(0,0,0,0.7);
+      backdrop-filter:blur(10px);
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .logo img{
+      width:55px;
+      height:55px;
+      object-fit:contain;
+    }
+
+    .logo h2{
+      font-size:1.5rem;
+      color:#ffd700;
+      font-weight:700;
+    }
+
+    nav ul{
+      display:flex;
+      gap:30px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      color:white;
+      text-decoration:none;
+      transition:0.3s;
+      font-weight:500;
+    }
+
+    nav ul li a:hover{
+      color:#ffd700;
+    }
+
+    /* HAMBURGER MENU */
+
+    .hamburger{
+      display:none;
+      flex-direction:column;
+      cursor:pointer;
+      gap:6px;
+    }
+
+    .hamburger span{
+      width:25px;
+      height:3px;
+      background:#ffd700;
+      border-radius:2px;
+      transition:0.3s;
+    }
+
+    .hamburger.active span:nth-child(1){
+      transform:rotate(45deg) translate(8px, 8px);
+    }
+
+    .hamburger.active span:nth-child(2){
+      opacity:0;
+    }
+
+    .hamburger.active span:nth-child(3){
+      transform:rotate(-45deg) translate(8px, -8px);
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:120px 8%;
+      background:
+      radial-gradient(circle at top,#3a3000 0%, #0a0a0a 55%);
+    }
+
+    .hero-content{
+      max-width:900px;
+    }
+
+    .hero img{
+      width:180px;
+      margin-bottom:30px;
+      filter:drop-shadow(0 0 25px rgba(255,215,0,0.5));
+    }
+
+    .hero h1{
+      font-size:4rem;
+      line-height:1.2;
+      margin-bottom:20px;
+    }
+
+    .hero h1 span{
+      color:#ffd700;
+    }
+
+    .hero p{
+      font-size:1.1rem;
+      color:#cccccc;
+      margin-bottom:35px;
+      line-height:1.8;
+    }
+
+    .hero-btn{
+      display:inline-block;
+      padding:15px 35px;
+      border-radius:40px;
+      background:#ffd700;
+      color:black;
+      font-weight:600;
+      text-decoration:none;
+      transition:0.3s;
+    }
+
+    .hero-btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 10px 25px rgba(255,215,0,0.3);
+    }
+
+    /* SECTION */
+
+    section{
+      padding:100px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:2.8rem;
+      color:#ffd700;
+      margin-bottom:10px;
+    }
+
+    .section-title p{
+      color:#aaa;
+    }
+
+    /* SERVICES */
+
+    .services{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:30px;
+    }
+
+    .service-card{
+      background:#111;
+      border:1px solid rgba(255,215,0,0.15);
+      padding:35px 30px;
+      border-radius:20px;
+      transition:0.4s;
+    }
+
+    .service-card:hover{
+      transform:translateY(-10px);
+      border-color:#ffd700;
+      box-shadow:0 15px 35px rgba(255,215,0,0.15);
+    }
+
+    .service-card h3{
+      color:#ffd700;
+      margin-bottom:15px;
+      font-size:1.3rem;
+    }
+
+    .service-card p{
+      color:#ccc;
+      line-height:1.7;
+    }
+    .service-card img{
+      width:100%;
+      height:160px;
+      object-fit:cover;
+      border-radius:12px;
+      display:block;
+      margin-bottom:18px;
+      border:1px solid rgba(255,215,0,0.06);
+    }
+
+    /* ABOUT */
+
+    .about{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:50px;
+      align-items:center;
+    }
+
+    .about img{
+      width:100%;
+      max-width:350px;
+      display:block;
+      margin:auto;
+      filter:drop-shadow(0 0 30px rgba(255,215,0,0.35));
+    }
+
+    .about-text h3{
+      font-size:2rem;
+      margin-bottom:20px;
+      color:#ffd700;
+    }
+
+    .about-text p{
+      color:#ccc;
+      line-height:1.9;
+    }
+
+    /* CONTACT */
+
+    .contact-container{
+      max-width:500px;
+      margin:auto;
+      background:#111;
+      padding:40px;
+      border-radius:20px;
+      border:1px solid rgba(255,215,0,0.15);
+      display:grid;
+      grid-template-columns:1fr;
+      gap:30px;
+      align-items:center;
+    }
+
+    .contact-form{
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+      width:100%;
+      max-width:500px;
+    }
+
+    .contact-form input,
+    .contact-form textarea{
+      width:100%;
+      padding:15px;
+      background:#1a1a1a;
+      border:none;
+      border-radius:10px;
+      color:white;
+      font-size:1rem;
+      outline:none;
+    }
+
+    .contact-form textarea{
+      resize:none;
+      height:150px;
+    }
+
+    .contact-form button{
+      padding:15px;
+      border:none;
+      border-radius:10px;
+      background:#ffd700;
+      color:black;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s;
+      font-size:1rem;
+    }
+
+    .contact-form button:hover{
+      box-shadow:0 10px 25px rgba(255,215,0,0.3);
+    }
+
+    .contact-graphic{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .contact-graphic svg{
+      width:100%;
+      max-width:420px;
+      height:auto;
+      filter:drop-shadow(0 10px 30px rgba(0,0,0,0.6));
+      border-radius:12px;
+      background:linear-gradient(180deg, rgba(255,215,0,0.06), transparent 60%);
+      padding:18px;
+      box-sizing:border-box;
+    }
+
+    .contact-graphic img{
+      width:100%;
+      max-width:420px;
+      height:auto;
+      filter:drop-shadow(0 10px 30px rgba(0,0,0,0.6));
+      border-radius:12px;
+      background:linear-gradient(180deg, rgba(255,215,0,0.06), transparent 60%);
+      padding:18px;
+      box-sizing:border-box;
+    }
+
+    /* FOOTER */
+
+    footer{
+      text-align:center;
+      padding:30px;
+      border-top:1px solid rgba(255,255,255,0.08);
+      color:#888;
+      background:#080808;
+    }
+
+    .footer-contact{
+      display:flex;
+      gap:24px;
+      justify-content:center;
+      align-items:center;
+      flex-wrap:wrap;
+      margin-bottom:10px;
+      color:#ccc;
+      font-size:0.95rem;
+    }
+
+    .footer-contact-item{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:#ccc;
+    }
+
+    .footer-contact-item svg{
+      width:18px;
+      height:18px;
+      flex-shrink:0;
+      fill:#ffd700;
+    }
+
+    .footer-contact a,
+    .footer-contact .address{
+      color:#ffd700;
+      text-decoration:none;
+      font-weight:600;
+    }
+
+    .footer-contact .address{
+      color:#aaa;
+      font-weight:400;
+    }
+
+    /* RESPONSIVE */
+
+    /* Small Phones (320px - 480px) */
+    @media(max-width:480px){
+      nav{
+        padding:12px 4%;
+      }
+
+      .logo h2{
+        font-size:1rem;
+      }
+
+      .hamburger{
+        display:flex;
+      }
+
+      nav ul{
+        display:none;
+        position:absolute;
+        top:60px;
+        left:0;
+        right:0;
+        background:rgba(0,0,0,0.95);
+        flex-direction:column;
+        gap:10px;
+        padding:20px 4%;
+        text-align:center;
+        font-size:0.85rem;
+        border-bottom:1px solid rgba(255,215,0,0.15);
+      }
+
+      nav ul.active{
+        display:flex;
+      }
+
+      nav ul li a{
+        display:block;
+        padding:10px 0;
+      }
+
+      .hero{
+        padding:80px 4%;
+        min-height:auto;
+      }
+
+      .hero h1{
+        font-size:1.8rem;
+        line-height:1.3;
+        margin-bottom:15px;
+      }
+
+      .hero p{
+        font-size:0.9rem;
+        margin-bottom:20px;
+      }
+
+      .hero-btn{
+        padding:12px 25px;
+        font-size:0.9rem;
+      }
+
+      section{
+        padding:60px 4%;
+      }
+
+      .section-title h2{
+        font-size:1.5rem;
+        margin-bottom:15px;
+      }
+
+      .section-title p{
+        font-size:0.85rem;
+      }
+
+      .services{
+        gap:20px;
+        grid-template-columns:1fr;
+      }
+
+      .service-card{
+        padding:25px 20px;
+      }
+
+      .service-card h3{
+        font-size:1.1rem;
+      }
+
+      .service-card p{
+        font-size:0.9rem;
+      }
+
+      .about{
+        gap:30px;
+      }
+
+      .about-text h3{
+        font-size:1.5rem;
+      }
+
+      .about-text p{
+        font-size:0.9rem;
+      }
+
+      .contact-container{
+        grid-template-columns:1fr;
+        padding:25px 4%;
+        gap:20px;
+      }
+
+      .contact-form input,
+      .contact-form textarea{
+        padding:12px;
+        font-size:0.9rem;
+      }
+
+      .contact-form button{
+        padding:12px;
+        font-size:0.9rem;
+      }
+
+      .footer-contact{
+        gap:15px;
+        font-size:0.8rem;
+        flex-direction:column;
+      }
+    }
+
+    /* Medium Phones & Small Tablets (480px - 768px) */
+    @media(min-width:481px) and (max-width:768px){
+      nav{
+        padding:15px 6%;
+      }
+
+      .logo h2{
+        font-size:1.2rem;
+      }
+
+      .hamburger{
+        display:flex;
+      }
+
+      nav ul{
+        display:none;
+        position:absolute;
+        top:60px;
+        left:0;
+        right:0;
+        background:rgba(0,0,0,0.95);
+        flex-direction:column;
+        gap:15px;
+        padding:20px 6%;
+        text-align:center;
+        border-bottom:1px solid rgba(255,215,0,0.15);
+      }
+
+      nav ul.active{
+        display:flex;
+      }
+
+      nav ul li a{
+        display:block;
+        padding:12px 0;
+      }
+
+      .hero{
+        padding:100px 6%;
+      }
+
+      .hero h1{
+        font-size:2.2rem;
+      }
+
+      .hero p{
+        font-size:0.95rem;
+      }
+
+      section{
+        padding:80px 6%;
+      }
+
+      .section-title h2{
+        font-size:2rem;
+      }
+
+      .services{
+        grid-template-columns:repeat(2, 1fr);
+        gap:25px;
+      }
+
+      .contact-container{
+        grid-template-columns:1fr;
+        padding:30px 6%;
+      }
+
+      .contact-graphic{
+        order: -1;
+        margin-bottom:15px;
+      }
+    }
+
+    /* Tablets & Small Desktops (768px - 1024px) */
+    @media(min-width:769px) and (max-width:1024px){
+      section{
+        padding:90px 6%;
+      }
+
+      .section-title h2{
+        font-size:2.4rem;
+      }
+
+      .services{
+        grid-template-columns:repeat(2, 1fr);
+        gap:25px;
+      }
+
+      .service-card{
+        padding:30px 25px;
+      }
+
+      .contact-container{
+        grid-template-columns:1fr;
+        gap:25px;
+        padding:35px;
+      }
+    }
+
+    /* Desktops (1024px and above) */
+    @media(min-width:1025px){
+      section{
+        padding:100px 8%;
+      }
+
+      .services{
+        grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+        gap:30px;
+      }
+
+      .contact-container{
+        grid-template-columns:1fr;
+        gap:30px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+    <div class="logo">
+      <img src="Aura logo.png" alt="AuraBits Logo">
+      <h2>AuraBits Innovations</h2>
+    </div>
+
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <ul id="navMenu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+
+      <img src="Aura logo.png" alt="AuraBits Logo">
+
+      <h1>Innovative <span>Technology Solutions</span> For Better Future</h1>
+
+      <p>
+        AuraBits Innovations delivers cutting-edge IEEE and academic projects,
+        IoT and embedded solutions, Customized websites and softwares, PCB designing, custom product development,
+        and 3D printing services for students, startups, and industries.
+      </p>
+
+      <a href="#contact" class="hero-btn">Get Started</a>
+
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+
+  <section id="services">
+
+    <div class="section-title">
+      <h2>Our Services</h2>
+      <p>Professional Engineering & Technology Solutions</p>
+    </div>
+
+    <div class="services">
+
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1562877773-a37120131ec4?q=80&w=2069&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="IEEE & Academic Projects">
+        <h3>IEEE & Academic Projects</h3>
+        <p>
+          Complete project development for students with documentation,
+          coding, hardware integration.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1537151331551-0551b27d1b99?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NDB8fGlvdCUyNmVtYmVkZGVkfGVufDB8fDB8fHww" alt="IoT & Embedded Projects">
+        <h3>IoT & Embedded Projects</h3>
+        <p>
+          Smart automation and embedded system solutions using ESP32,
+          Arduino, Raspberry Pi, STM32, and cloud integration.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1611117775350-ac3950990985?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8M2QlMjBwcmludGluZ3xlbnwwfHwwfHx8MA%3D%3D" alt="3D Printing">
+        <h3>3D Printing</h3>
+        <p>
+          High-quality 3D modeling and printing services for prototypes,
+          enclosures, robotics, and custom product manufacturing.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80" alt="Robotics Education">
+        <h3>Robotics Education</h3>
+        <p>
+          Hands-on robotics training and workshops for students, covering
+          sensors, actuators, programming, and competition-ready builds.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Educational Bots Making">
+        <h3>Educational Bots Making</h3>
+        <p>
+          Build learning-focused bots for classrooms, STEM labs, and practical
+          robotics projects with intuitive design and coding support.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=800&q=80" alt="Custom Product Development">
+        <h3>Custom Product Development</h3>
+        <p>
+          End-to-end hardware and software product development from concept
+          to prototype for startups and businesses.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" alt="Customized Websites">
+        <h3>Customized Websites</h3>
+        <p>
+          Professional business, portfolio, and e-commerce websites with
+          responsive design, SEO-friendly structure, and modern UI/UX.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="Customized Software">
+        <h3>Customized Software</h3>
+        <p>
+          Tailored desktop, web, and mobile software solutions for automation,
+          workflow improvement, and business growth.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+
+    <div class="about">
+
+      <div>
+        <img src="Aura logo.png" alt="AuraBits Logo">
+      </div>
+
+      <div class="about-text">
+
+        <h3>About AuraBits Innovations</h3>
+
+        <p>
+          AuraBits Innovations is focused on delivering innovative engineering
+          and technology solutions in embedded systems, IoT,3D Printing, PCB design,
+          product prototyping, Customized softwares, Websites and academic project development.
+          We combine creativity, modern technologies, and engineering expertise
+          to transform ideas into real-world products.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+
+    <div class="section-title">
+      <h2>Contact Us</h2>
+      <p>Let's discuss about your project</p>
+    </div>
+
+    <div class="contact-container">
+
+      <div class="contact-graphic">
+      </div>
+
+      <!-- Replace yourmail@gmail.com with your actual mail -->
+
+      <form class="contact-form"
+      action="https://formsubmit.co/azeerlal24@gmail.com"
+      method="POST">
+
+        <input type="text" name="name" placeholder="Your Name" required>
+
+        <input type="email" name="email" placeholder="Your Email" required>
+
+        <input type="text" name="subject" placeholder="Subject" required>
+
+        <textarea name="message" placeholder="Your Message"></textarea>
+
+        <button type="submit">Send Message</button>
+
+      </form>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="footer-contact">
+      <div class="footer-contact-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4.5-8 5-8-5V6l8 5 8-5v2.5Z"/></svg>
+        <a href="mailto:contact@aurabits.com">contact@aurabits.com</a>
+      </div>
+      <div class="footer-contact-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.11-.21 11.72 11.72 0 0 0 3.64.58 1 1 0 0 1 1 1v3.5a1 1 0 0 1-1 1A17 17 0 0 1 3 5a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.72 11.72 0 0 0 .58 3.64 1 1 0 0 1-.21 1.11l-2.2 2.2Z"/></svg>
+        <a href="tel:+916382857702">+91 6382857702</a>
+      </div>
+      <div class="footer-contact-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg>
+        <div class="address">Kallankuzhi, Kanniyakumari District</div>
+      </div>
+    </div>
+    <div>© 2026 AuraBits Innovations. All Rights Reserved.</div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('navMenu');
+    const navLinks = navMenu.querySelectorAll('a');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navMenu.classList.toggle('active');
+    });
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+      });
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768) {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+      }
+    });
+  </script>
+
+</body>
+</html>
