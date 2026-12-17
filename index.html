@@ -249,90 +249,6 @@
       line-height:1.9;
     }
 
-    /* CONTACT */
-
-    .contact-container{
-      max-width:500px;
-      margin:auto;
-      background:#111;
-      padding:40px;
-      border-radius:20px;
-      border:1px solid rgba(255,215,0,0.15);
-      display:grid;
-      grid-template-columns:1fr;
-      gap:30px;
-      align-items:center;
-    }
-
-    .contact-form{
-      display:flex;
-      flex-direction:column;
-      gap:20px;
-      width:100%;
-      max-width:500px;
-    }
-
-    .contact-form input,
-    .contact-form textarea{
-      width:100%;
-      padding:15px;
-      background:#1a1a1a;
-      border:none;
-      border-radius:10px;
-      color:white;
-      font-size:1rem;
-      outline:none;
-    }
-
-    .contact-form textarea{
-      resize:none;
-      height:150px;
-    }
-
-    .contact-form button{
-      padding:15px;
-      border:none;
-      border-radius:10px;
-      background:#ffd700;
-      color:black;
-      font-weight:600;
-      cursor:pointer;
-      transition:0.3s;
-      font-size:1rem;
-    }
-
-    .contact-form button:hover{
-      box-shadow:0 10px 25px rgba(255,215,0,0.3);
-    }
-
-    .contact-graphic{
-      display:flex;
-      justify-content:center;
-      align-items:center;
-    }
-
-    .contact-graphic svg{
-      width:100%;
-      max-width:420px;
-      height:auto;
-      filter:drop-shadow(0 10px 30px rgba(0,0,0,0.6));
-      border-radius:12px;
-      background:linear-gradient(180deg, rgba(255,215,0,0.06), transparent 60%);
-      padding:18px;
-      box-sizing:border-box;
-    }
-
-    .contact-graphic img{
-      width:100%;
-      max-width:420px;
-      height:auto;
-      filter:drop-shadow(0 10px 30px rgba(0,0,0,0.6));
-      border-radius:12px;
-      background:linear-gradient(180deg, rgba(255,215,0,0.06), transparent 60%);
-      padding:18px;
-      box-sizing:border-box;
-    }
-
     /* FOOTER */
 
     footer{
@@ -483,23 +399,6 @@
         font-size:0.9rem;
       }
 
-      .contact-container{
-        grid-template-columns:1fr;
-        padding:25px 4%;
-        gap:20px;
-      }
-
-      .contact-form input,
-      .contact-form textarea{
-        padding:12px;
-        font-size:0.9rem;
-      }
-
-      .contact-form button{
-        padding:12px;
-        font-size:0.9rem;
-      }
-
       .footer-contact{
         gap:15px;
         font-size:0.8rem;
@@ -569,15 +468,6 @@
         gap:25px;
       }
 
-      .contact-container{
-        grid-template-columns:1fr;
-        padding:30px 6%;
-      }
-
-      .contact-graphic{
-        order: -1;
-        margin-bottom:15px;
-      }
     }
 
     /* Tablets & Small Desktops (768px - 1024px) */
@@ -599,11 +489,6 @@
         padding:30px 25px;
       }
 
-      .contact-container{
-        grid-template-columns:1fr;
-        gap:25px;
-        padding:35px;
-      }
     }
 
     /* Desktops (1024px and above) */
@@ -617,10 +502,6 @@
         gap:30px;
       }
 
-      .contact-container{
-        grid-template-columns:1fr;
-        gap:30px;
-      }
     }
 
   </style>
@@ -780,42 +661,6 @@
         </p>
 
       </div>
-
-    </div>
-
-  </section>
-
-  <!-- CONTACT -->
-
-  <section id="contact">
-
-    <div class="section-title">
-      <h2>Contact Us</h2>
-      <p>Let's discuss about your project</p>
-    </div>
-
-    <div class="contact-container">
-
-      <div class="contact-graphic">
-      </div>
-
-      <!-- Replace yourmail@gmail.com with your actual mail -->
-
-      <form class="contact-form"
-      action="https://formsubmit.co/azeerlal24@gmail.com"
-      method="POST">
-
-        <input type="text" name="name" placeholder="Your Name" required>
-
-        <input type="email" name="email" placeholder="Your Email" required>
-
-        <input type="text" name="subject" placeholder="Subject" required>
-
-        <textarea name="message" placeholder="Your Message"></textarea>
-
-        <button type="submit">Send Message</button>
-
-      </form>
 
     </div>
 
